@@ -358,8 +358,8 @@ export class ToWordsCore {
     LocaleClass: ConstructorOf<LocaleInterface>,
     locale: InstanceType<ConstructorOf<LocaleInterface>>,
   ): void {
-    void LocaleClass;
-    void locale;
+     LocaleClass;
+     locale;
   }
 
   private initLocaleCache(locale: InstanceType<ConstructorOf<LocaleInterface>>): void {
@@ -1504,8 +1504,8 @@ export class ToWordsCore {
     const mainAmount = rounded.integerPart;
     const fractionalPart = rounded.fractionalPart;
     const isFloat = fractionalPart.length > 0;
-    // An amount that rounds to zero has no sign: -0.004 is Zero Dollars, not Minus Zero Dollars.
-    const isNegativeNumber = rounded.isNegative && (mainAmount > BIGINT_0 || isFloat);
+    const totalIsNonZero = mainAmount !== BIGINT_0 || isFloat;
+    const isNegativeNumber = rounded.isNegative && totalIsNonZero;
     let words: string[] = [];
 
     this.assertWithinRange(mainAmount, 'currency', options.rangeMode ?? 'strict', locale);
@@ -1550,7 +1550,6 @@ export class ToWordsCore {
         }
       }
     }
-    const totalIsNonZero = mainAmount !== BIGINT_0 || isFloat;
     const ignoreZero =
       mainAmount === BIGINT_0 && (options.ignoreZeroCurrency || (localeConfig.ignoreZeroInDecimals && totalIsNonZero));
 

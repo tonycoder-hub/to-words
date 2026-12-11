@@ -331,9 +331,9 @@ function validateAccuracyOptions(config: LocaleConfig, name: string, issues: str
   }
   for (const [scale, forms] of Object.entries(config.pluralForms ?? {})) {
     const { dual, paucal, plural, ...categories } = forms;
-    void dual;
-    void paucal;
-    void plural;
+     dual;
+     paucal;
+     plural;
     validateUnitForms(categories, `${name}.pluralForms[${scale}]`, issues);
   }
   const currency = config.currency;
