@@ -531,11 +531,16 @@ const testNegativeFloatsWithCurrency: [number, string][] = [
   [-1.01, 'Minus One Dollar And One Cent Only'],
   [-100.5, 'Minus One Hundred Dollars And Fifty Cents Only'],
   [-1000.99, 'Minus One Thousand Dollars And Ninety Nine Cents Only'],
+  [-0.004, 'Zero Dollars Only'],
 ];
 
 describe('Test Negative Floats with Currency', () => {
   test.concurrent.each(testNegativeFloatsWithCurrency)('convert %d => %s', (input, expected) => {
     expect(toWords.convert(input, { currency: true })).toBe(expected);
+  });
+
+  test('negative amount below one unit with ignoreDecimal', () => {
+    expect(toWords.convert(-0.4, { currency: true, ignoreDecimal: true })).toBe('Zero Dollars Only');
   });
 });
 

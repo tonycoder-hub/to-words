@@ -1501,10 +1501,11 @@ export class ToWordsCore {
     const rounded = options.ignoreDecimal
       ? { ...parsed, fractionalPart: '' }
       : this.roundNumberParts(parsed, precision);
-    const isNegativeNumber = rounded.isNegative;
     const mainAmount = rounded.integerPart;
     const fractionalPart = rounded.fractionalPart;
     const isFloat = fractionalPart.length > 0;
+    // An amount that rounds to zero has no sign: -0.004 is Zero Dollars, not Minus Zero Dollars.
+    const isNegativeNumber = rounded.isNegative && (mainAmount > BIGINT_0 || isFloat);
     let words: string[] = [];
 
     this.assertWithinRange(mainAmount, 'currency', options.rangeMode ?? 'strict', locale);
